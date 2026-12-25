@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bopbox</title>
+<meta name="description" content="Record a sound, chop it, make a beat.">
+<meta name="theme-color" content="#FFD23F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bopbox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <button id="playBtn" class="round" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-stop" d="M6 6h12v12H6z"/></svg></button>
+    <button id="tempoBtn" class="chip"><b id="bpmText">120</b> BPM</button>
+    <button id="patternBtn" class="chip">Pattern <b id="patternText">1</b></button>
+    <button id="undoBtn" class="round plain" aria-label="Undo"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><path d="M9 6 4 11l5 5M5 11h9a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="menuBtn" class="round plain" aria-label="Sound and project options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
+  </header>
+
+  <section id="screen" aria-label="Sound display">
+    <canvas id="face" aria-hidden="true"></canvas>
+    <div id="waveBox">
+      <p id="hint" role="status"></p>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="trim" id="trimA" role="slider" tabindex="0" aria-label="Sound start" aria-valuemin="0" aria-valuemax="100"></div>
+      <div class="trim" id="trimB" role="slider" tabindex="0" aria-label="Sound end" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </section>
+
+  <div id="sounds" role="group" aria-label="Choose a sound"></div>
+
+  <div id="modes" role="group" aria-label="What the pads do">
+    <button data-mode="play">Play</button><button data-mode="steps">Steps</button><button data-mode="fx">Effects</button>
+  </div>
+
+  <div id="pads" role="group" aria-label="Pads"></div>
+
+  <div id="faders">
+    <label class="fader"><span>Pitch</span><input id="pitch" type="range" min="-12" max="12" step="1"></label>
+    <label class="fader"><span>Volume</span><input id="volume" type="range" min="0" max="1" step="0.01"></label>
+    <label class="fader"><span>Filter</span><input id="filter" type="range" min="-1" max="1" step="0.02"></label>
+  </div>
+
+  <footer>
+    <button id="recBtn"><i></i><span id="recText">Hold to record</span></button>
+    <button id="writeBtn" aria-pressed="false">Write beat</button>
+  </footer>
+</main>
+
+<dialog id="tempoSheet" aria-label="Tempo">
+  <div class="big"><output id="bpmBig">120</output><button id="tapBtn">Tap the beat</button></div>
+  <label class="row">Speed<input id="bpm" type="range" min="60" max="240" step="1"></label>
+  <label class="row">Swing<input id="swing" type="range" min="0" max="1" step="0.05"></label>
+  <label class="row">Notes<select id="scale"></select></label>
+  <button class="done">Done</button>
+</dialog>
+
+<dialog id="patternSheet" aria-label="Patterns">
+  <p id="patternHint"></p>
+  <div id="patternGrid"></div>
+  <div class="actions"><button id="copyPat">Copy</button><button id="clearPat">Clear</button><button id="songBtn" aria-pressed="false">Song</button></div>
+  <div id="songBox" hidden><ol id="chain" aria-label="Song order"></ol><div class="actions"><button id="chainBack">Remove last</button><button id="chainClear">Clear song</button></div></div>
+  <button class="done">Done</button>
+</dialog>
+
+<dialog id="menuSheet" aria-label="Options">
+  <h2 id="menuTitle">Sound</h2>
+  <button id="importBtn">Use an audio file</button>
+  <button id="copySound">Copy to the next empty slot</button>
+  <button id="deleteSound">Delete this sound</button>
+  <h2>Beat</h2>
+  <button id="exportBtn">Save as audio (WAV)</button>
+  <button id="resetBtn">Start over with the starter beat</button>
+  <button class="done">Done</button>
+  <input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac" hidden>
+</dialog>
+<div id="toast" role="alert" popover="manual"></div>
+<noscript>Bopbox needs JavaScript to make sound.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

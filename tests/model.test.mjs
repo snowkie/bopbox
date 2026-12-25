@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { createProject, toggleNote, repairProject, noteSemitones, copyPattern, clearPattern, addToChain, History } from '../js/model.js';
+import { SCALES, createProject, toggleNote, repairProject, noteSemitones, copyPattern, clearPattern, addToChain, History } from '../js/model.js';
 
 test('new project has the agreed shape', () => {
   const p = createProject();
@@ -39,4 +39,22 @@ test('history restores project and audio', () => {
   const h = new History(2); const p = createProject(); const audio = ['a'];
   h.save(p, audio); p.bpm = 99; const back = h.undo();
   assert.equal(back.project.bpm, 120); assert.deepEqual(back.audio, ['a']); assert.equal(h.undo(), null);
+});
+test('every scale is playable, distinct and keeps the original pitch on a known pad', () => {
+  const seen = new Set();
+  for (const [id, s] of Object.entries(SCALES)) {
+    assert.equal(s.steps[0], 0, id); assert.ok(s.steps.at(-1) < 12, id);
+    const notes = Array.from({ length: 16 }, (_, k) => noteSemitones(id, k));
+    assert.ok(notes.every((n, i) => i === 0 || n > notes[i - 1]), `${id} rises`);
+    assert.equal(noteSemitones(id, s.steps.length), 0, `${id} root`);
+    assert.ok(s.label && s.group, id); seen.add(s.steps.join());
+  }
+  assert.equal(seen.size, Object.keys(SCALES).length);
+});
+test('world scales are available and survive saving', () => {
+  for (const id of ['arabian', 'japanese', 'chinese', 'javanese', 'balinese', 'indian']) {
+    assert.ok(Object.hasOwn(SCALES, id), id);
+    assert.equal(repairProject({ scale: id }).scale, id);
+  }
+  assert.equal(repairProject({ scale: 'nonsense' }).scale, 'pentatonic');
 });

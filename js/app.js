@@ -184,7 +184,11 @@ const openSheet = id => { if (rec) return; releaseAll(); render(); $(id).showMod
 $('tempoBtn').onclick = () => openSheet('tempoSheet');
 $('patternBtn').onclick = () => { ui.songEdit = project.song; openSheet('patternSheet'); };
 $('menuBtn').onclick = () => openSheet('menuSheet');
-for (const [id, s] of Object.entries(SCALES)) $('scale').add(new Option(s.label, id));
+for (const name of new Set(Object.values(SCALES).map(s => s.group))) {
+  const group = Object.assign(document.createElement('optgroup'), { label: name });
+  for (const [id, s] of Object.entries(SCALES)) if (s.group === name) group.append(new Option(s.label, id));
+  $('scale').append(group);
+}
 $('scale').onchange = () => edit(() => { project.scale = $('scale').value; });
 for (const id of ['bpm', 'swing']) {
   $(id).addEventListener('input', () => { if (dragging !== id) { remember(); dragging = id; } project[id] = Number($(id).value); saveSoon(); renderTop(); });

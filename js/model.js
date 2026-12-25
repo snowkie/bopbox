@@ -1,11 +1,20 @@
 // The project: plain data plus the rules for changing it. No audio, no DOM.
 export const COUNT = 16;
 export const MAX_CHAIN = 128;
+// Steps are semitones above the root. Gamelan tunings fall between piano keys, hence the decimals;
+// every gamelan is tuned differently, so those two are typical values rather than a standard.
+const FEEL = 'By feel', WORLD = 'Around the world';
 export const SCALES = {
-  pentatonic: { label: 'Always sounds good', steps: [0, 3, 5, 7, 10] },
-  major: { label: 'Happy', steps: [0, 2, 4, 5, 7, 9, 11] },
-  minor: { label: 'Moody', steps: [0, 2, 3, 5, 7, 8, 10] },
-  chromatic: { label: 'Every note', steps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+  pentatonic: { label: 'Always sounds good', group: FEEL, steps: [0, 3, 5, 7, 10] },
+  major: { label: 'Happy', group: FEEL, steps: [0, 2, 4, 5, 7, 9, 11] },
+  minor: { label: 'Moody', group: FEEL, steps: [0, 2, 3, 5, 7, 8, 10] },
+  chromatic: { label: 'Every note', group: FEEL, steps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+  arabian: { label: 'Arabian (Hijaz)', group: WORLD, steps: [0, 1, 4, 5, 7, 8, 10] },
+  japanese: { label: 'Japanese (Hirajoshi)', group: WORLD, steps: [0, 2, 3, 7, 8] },
+  chinese: { label: 'Chinese (Gong)', group: WORLD, steps: [0, 2, 4, 7, 9] },
+  javanese: { label: 'Javanese (Slendro)', group: WORLD, steps: [0, 2.4, 4.8, 7.2, 9.6] },
+  balinese: { label: 'Balinese (Pelog)', group: WORLD, steps: [0, 1.3, 2.9, 6.8, 8] },
+  indian: { label: 'Indian (Todi)', group: WORLD, steps: [0, 1, 3, 6, 7, 8, 11] },
 };
 
 const range = f => Array.from({ length: COUNT }, (_, i) => f(i));

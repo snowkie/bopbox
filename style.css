@@ -69,7 +69,7 @@ dialog::backdrop{background:rgb(27 27 31/.55)}
 dialog[open]{display:grid;gap:12px;animation:up .22s cubic-bezier(.2,1.3,.5,1)}
 @keyframes up{from{transform:translateY(60px)}}
 dialog button{background:var(--sun);min-height:48px;padding:0 14px}
-dialog .done{background:var(--ink);color:var(--paper)}
+dialog .btn{display:grid;place-items:center;min-height:48px;border-radius:14px;font-weight:700;color:inherit;text-decoration:none;box-shadow:inset 0 0 0 3px var(--sun)}dialog .done{background:var(--ink);color:var(--paper)}
 dialog h2{font-size:17px;margin-top:4px}
 .big{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
 .big output{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.big button{height:72px}

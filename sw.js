@@ -9,7 +9,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE), hit = await cache.match(e.request, { ignoreSearch: true });
-    const net = fetch(e.request).then(r => { if (r.ok) cache.put(e.request, r.clone()); return r; });
+    const net = fetch(e.request).then(r => { if (r.status === 200) cache.put(e.request, r.clone()); return r; });
     if (!hit) return net;
     return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(ok, 2000, hit))]);
   })());
